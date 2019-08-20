@@ -10,3 +10,20 @@
 
 ### BW Infoarea system list
 `MATCH (n:Infoarea) RETURN n.system, count(*)`
+
+## BW ADSO analysis
+
+### List of ADSO by Infoarea for HR system
+
+`MATCH (i:Infoarea), (i2:Infoarea)--(a:ADSO) WHERE a.system = 'HR' AND i.system = 'HR' RETURN i,i2,a`
+
+### List of columns by ADSO for HR system
+
+`MATCH (a:ADSO)--(c:Column) WHERE a.system = 'HR' RETURN a,c`
+
+### Shared columns between ADSO for HR system
+
+`MATCH  (a1:ADSO)--(c1:Column)--(e:Element)--(c2:Column)--(a2:ADSO) WHERE a1.system = 'HR' AND c2 <> c1 RETURN a1,c1,e,a2,c2`
+
+
+
