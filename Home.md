@@ -25,5 +25,9 @@
 
 `MATCH  (a1:ADSO)--(c1:Column)--(e:Element)--(c2:Column)--(a2:ADSO) WHERE a1.system = 'HR' AND c2 <> c1 RETURN a1,c1,e,a2,c2`
 
+## Specific column by element name
+`MATCH (i:Infoarea)--(a1:ADSO)--(c1:Column)--(e:Element) WHERE c1.label = 'NAS' RETURN a1,c1,e,i `
+ 
+
 
 
