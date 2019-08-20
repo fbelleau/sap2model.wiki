@@ -1,4 +1,4 @@
-# Queries exemple for the sap2model graph database
+# CYPHER Queries example for the sap2model Neo4J graph database
 
 ## Infoarea analysis
 
