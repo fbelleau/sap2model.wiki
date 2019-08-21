@@ -28,7 +28,15 @@
 ## Specific column by element name
 `MATCH (i:Infoarea)--(a1:ADSO)--(c1:Column)--(e:Element) WHERE c1.label = 'NAS' RETURN a1,c1,e,i `
  
-## Transformation diagram for a specific system
+## Transformation diagram 
+
+### Partial workflow diagram for a system
+
+`MATCH (i:Infoarea)--(a:ADSO)--(t:Transformation)-[]-(to:TransObject) WHERE a.system = 'FI' RETURN i,a,t,to`
+
+### Datasource input for ADSO
+
+`MATCH (a:ADSO)--(t:Transformation)--(to:TransObject)--(d:Datasource) RETURN a,t,to,d`
 
 
 
